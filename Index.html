@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            font-family: 'Arial Rounded MT Bold', 'Helvetica Rounded', sans-serif;
+            overflow: hidden;
+            position: relative;
+            cursor: none; /* Hides default cursor so the flower becomes the cursor */
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 40px;
+            border-radius: 30px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            animation: floatContainer 4s ease-in-out infinite;
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #ff7096;
+            font-size: 1.5rem;
+        }
+
+        /* Teddy Bear Styling */
+        .teddy-container {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            position: relative;
+            animation: teddyBounce 3s ease-in-out infinite;
+        }
+
+        /* Movable Flower Cursor */
+        #movable-flower {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            pointer-events: none; /* Keeps it from interfering with clicks */
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.05s linear;
+        }
+
+        /* Animations */
+        @keyframes floatContainer {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes teddyBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.02); }
+        }
+
+        /* Mobile fallback for cursor */
+        @media (max-width: 768px) {
+            body { cursor: default; }
+            #movable-flower {
+                position: absolute;
+                top: 75%;
+                left: 50%;
+                animation: floatContainer 3s ease-in-out infinite alternate;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- SVG Teddy Bear -->
+        <div class="teddy-container">
+            <svg viewBox="0 0 200 200" width="100%" height="100%">
+                <!-- Ears -->
+                <circle cx="50" cy="50" r="25" fill="#b5835a" />
+                <circle cx="50" cy="50" r="15" fill="#ffb7b2" />
+                <circle cx="150" cy="50" r="25" fill="#b5835a" />
+                <circle cx="150" cy="50" r="15" fill="#ffb7b2" />
+                <!-- Head -->
+                <circle cx="100" cy="90" r="55" fill="#c79268" />
+                <!-- Snout -->
+                <circle cx="100" cy="105" r="18" fill="#f4e3b1" />
+                <ellipse cx="100" cy="98" rx="8" ry="5" fill="#3d2612" />
+                <!-- Eyes -->
+                <circle cx="80" cy="80" r="6" fill="#3d2612" />
+                <circle cx="120" cy="80" r="6" fill="#3d2612" />
+                <!-- Blush -->
+                <circle cx="65" cy="95" r="8" fill="#ffb6c1" opacity="0.6" />
+                <circle cx="135" cy="95" r="8" fill="#ffb6c1" opacity="0.6" />
+                <!-- Cute Mouth Line -->
+                <path d="M 100 103 Q 100 112 95 112 M 100 103 Q 100 112 105 112" stroke="#3d2612" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <h1>Happy Anniversary</h1>
+        <p>To my favorite person! ❤️</p>
+    </div>
+
+    <!-- Movable Flower (Follows Mouse) -->
+    <div id="movable-flower">
+        <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <!-- Petals -->
+            <circle cx="50" cy="25" r="18" fill="#ff7096" />
+            <circle cx="50" cy="75" r="18" fill="#ff7096" />
+            <circle cx="25" cy="50" r="18" fill="#ff7096" />
+            <circle cx="75" cy="50" r="18" fill="#ff7096" />
+            <circle cx="32" cy="32" r="18" fill="#ff7096" />
+            <circle cx="68" cy="68" r="18" fill="#ff7096" />
+            <circle cx="32" cy="68" r="18" fill="#ff7096" />
+            <circle cx="68" cy="32" r="18" fill="#ff7096" />
+            <!-- Center -->
+            <circle cx="50" cy="50" r="16" fill="#ffe494" />
+        </svg>
+    </div>
+
+    <script>
+        const flower = document.getElementById('movable-flower');
+
+        // Track mouse movement for Desktop
+        document.addEventListener('mousemove', (e) => {
+            flower.style.left = e.clientX + 'px';
+            flower.style.top = e.clientY + 'px';
+        });
+
+        // Track touch movement for Mobile/Tablets
+        document.addEventListener('touchmove', (e) => {
+            if(e.touches.length > 0) {
+                flower.style.left = e.touches[0].clientX + 'px';
+                flower.style.top = e.touches[0].clientY + 'px';
+            }
+        }, { passive: true });
+    </script>
+</body>
+                  </html>
+                  
